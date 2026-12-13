@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#4F46E5</color>
+    <color name="brand_dark">#312E81</color>
+    <color name="brand_light">#EEF2FF</color>
+    <color name="accent">#0F766E</color>
+    <color name="positive">#15803D</color>
+    <color name="negative">#B91C1C</color>
+    <color name="warning">#B45309</color>
+    <color name="surface_muted">#F5F5F7</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ic_launcher_background">#4F46E5</color>
+</resources>
