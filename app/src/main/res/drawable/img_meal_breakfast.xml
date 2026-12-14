@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <!-- Morning sun -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M42,14m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,4 L42,6 M42,22 L42,24 M32,14 L34,14 M50,14 L52,14 M35,7 L36.5,8.5 M47.5,19.5 L49,21"
+        android:strokeColor="#F59E0B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <!-- Toast / paratha plate -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M24,43m-16,0a16,4 0,1 1,32 0a16,4 0,1 1,-32 0" />
+    <!-- Golden toast -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M11,26 C11,22 14,20 18,20 C22,20 25,22 25,26 L24,38 L12,38 Z" />
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M13.5,27 C13.5,24 15.5,22.5 18,22.5 C20.5,22.5 22.5,24 22.5,27 L21.8,36 L14.2,36 Z" />
+    <!-- Chai cup -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,31 C46,31 47.5,33 47.5,35 C47.5,37 46,39 43,39"
+        android:strokeColor="#EA580C"
+        android:strokeWidth="2.5" />
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M28,28 L44,28 L42.5,41 L29.5,41 Z" />
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M30,28 L42,28 L42,30.5 L30,30.5 Z" />
+</vector>

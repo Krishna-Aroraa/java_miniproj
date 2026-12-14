@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Building body -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M10,11 C10,9.3 11.3,8 13,8 L35,8 C36.7,8 38,9.3 38,11 L38,41 L10,41 Z" />
+    <!-- Roof trim -->
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M8,8 L40,8 L40,12 L8,12 Z" />
+    <!-- Windows -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M14,16 L20,16 L20,21 L14,21 Z M28,16 L34,16 L34,21 L28,21 Z M14,24 L20,24 L20,29 L14,29 Z M28,24 L34,24 L34,29 L28,29 Z" />
+    <!-- Door -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M21,31 L27,31 L27,41 L21,41 Z" />
+</vector>

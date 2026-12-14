@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Top book (teal) -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M10,11 C10,9.3 11.3,8 13,8 L36,8 L36,16 L13,16 C11.3,16 10,14.7 10,13 Z" />
+    <path
+        android:fillColor="#F0FDFA"
+        android:pathData="M13,11 L35,11 L35,14 L13,14 Z" />
+    <!-- Middle book (indigo) -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M12,19 C12,17.3 13.3,16 15,16 L38,16 L38,28 L15,28 C13.3,28 12,26.7 12,25 Z" />
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M15,20 L37,20 L37,25 L15,25 Z" />
+    <!-- Bottom book (amber) -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M9,29 C9,27.3 10.3,26 12,26 L36,26 L36,39 L12,39 C10.3,39 9,37.7 9,36 Z" />
+    <path
+        android:fillColor="#FFFBEB"
+        android:pathData="M12,31 L35,31 L35,36 L12,36 Z" />
+    <!-- Bookmark -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M29,26 L33,26 L33,43 L31,40.5 L29,43 Z" />
+</vector>

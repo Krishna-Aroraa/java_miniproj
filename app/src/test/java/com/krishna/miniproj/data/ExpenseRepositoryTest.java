@@ -120,4 +120,20 @@ public class ExpenseRepositoryTest {
                         + " VALUES ('Legacy', 'CANTEEN', 1000, '2026-02-02', '')");
         assertEquals(Category.OTHER, repository.all().get(0).category());
     }
+
+    @Test
+    public void savesAndUpdatesPhotoUri() {
+        Expense withPhoto = new Expense(0L, "Canteen thali", Category.FOOD, 12000,
+                LocalDate.of(2026, 2, 10), "receipt", "content://media/external/images/42");
+        long id = repository.add(withPhoto);
+
+        Expense saved = repository.all().get(0);
+        assertEquals(id, saved.id());
+        assertEquals("content://media/external/images/42", saved.photoUri());
+
+        Expense updated = new Expense(id, "Canteen thali", Category.FOOD, 12000,
+                LocalDate.of(2026, 2, 10), "receipt", "");
+        repository.update(updated);
+        assertEquals("", repository.all().get(0).photoUri());
+    }
 }

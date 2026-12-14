@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -197,5 +198,37 @@ public class ScreensTest {
                 assertTrue(org.robolectric.shadows.ShadowDialog.getLatestDialog().isShowing());
             });
         }
+    }
+
+    @Test
+    public void dashboardAndExpenseItemsShowCategoryAndItemImages() {
+        ExpenseRepository repo = new ExpenseRepository(DbHelper.instance(context));
+        repo.add(new Expense("Evening chai", Category.FOOD, 3000, LocalDate.now(), ""));
+        repo.add(new Expense("Notebook", Category.STATIONERY, 12000, LocalDate.now(), ""));
+
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                LinearLayout categories = activity.findViewById(R.id.categoryContainer);
+                assertEquals(2, categories.getChildCount());
+                ImageView catIcon = categories.getChildAt(0).findViewById(R.id.categoryIcon);
+                assertNotNull(catIcon.getDrawable());
+            });
+        }
+
+        try (ActivityScenario<ExpensesActivity> scenario = ActivityScenario.launch(ExpensesActivity.class)) {
+            scenario.onActivity(activity -> {
+                androidx.recyclerview.widget.RecyclerView list = activity.findViewById(R.id.expenseList);
+                androidx.recyclerview.widget.RecyclerView.ViewHolder holder = list.getAdapter()
+                        .createViewHolder(list, list.getAdapter().getItemViewType(0));
+                list.getAdapter().bindViewHolder(holder, 0);
+                ImageView badgeImage = holder.itemView.findViewById(R.id.badgeImage);
+                assertNotNull(badgeImage.getDrawable());
+            });
+        }
+
+        assertEquals(R.drawable.img_item_coffee, UiUtils.expenseImage("Evening chai", Category.FOOD));
+        assertEquals(R.drawable.img_item_groceries, UiUtils.billImage("Groceries"));
+        assertEquals(R.drawable.img_group_trip, UiUtils.groupImage("Goa Trip"));
+        assertEquals(R.drawable.img_group_hostel, UiUtils.groupImage("Hostel 4B"));
     }
 }

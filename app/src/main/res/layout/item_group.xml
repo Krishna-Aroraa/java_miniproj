@@ -15,13 +15,21 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="14dp">
 
-        <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_people" />
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_teal">
+
+            <ImageView
+                android:id="@+id/groupIcon"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                tools:src="@drawable/img_group_hostel" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"

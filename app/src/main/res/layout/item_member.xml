@@ -10,10 +10,20 @@
     android:paddingEnd="4dp"
     android:paddingBottom="10dp">
 
+    <ImageView
+        android:id="@+id/memberAvatar"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_badge_circle"
+        android:contentDescription="@null"
+        android:padding="5dp"
+        android:src="@drawable/img_avatar_person" />
+
     <TextView
         android:id="@+id/memberName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
         android:textColor="@color/text_primary"

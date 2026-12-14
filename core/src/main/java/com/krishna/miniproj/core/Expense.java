@@ -12,12 +12,18 @@ public final class Expense {
     private final long amountPaise;
     private final LocalDate date;
     private final String note;
+    private final String photoUri;
 
     public Expense(String title, Category category, long amountPaise, LocalDate date, String note) {
-        this(0L, title, category, amountPaise, date, note);
+        this(0L, title, category, amountPaise, date, note, "");
     }
 
     public Expense(long id, String title, Category category, long amountPaise, LocalDate date, String note) {
+        this(id, title, category, amountPaise, date, note, "");
+    }
+
+    public Expense(long id, String title, Category category, long amountPaise, LocalDate date,
+                   String note, String photoUri) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Give the expense a name");
         }
@@ -36,6 +42,7 @@ public final class Expense {
         this.amountPaise = amountPaise;
         this.date = date;
         this.note = note == null ? "" : note.trim();
+        this.photoUri = photoUri == null ? "" : photoUri.trim();
     }
 
     public long id() {
@@ -62,8 +69,12 @@ public final class Expense {
         return note;
     }
 
+    public String photoUri() {
+        return photoUri;
+    }
+
     public Expense withId(long newId) {
-        return new Expense(newId, title, category, amountPaise, date, note);
+        return new Expense(newId, title, category, amountPaise, date, note, photoUri);
     }
 
     @Override
@@ -80,12 +91,13 @@ public final class Expense {
                 && title.equals(expense.title)
                 && category == expense.category
                 && date.equals(expense.date)
-                && note.equals(expense.note);
+                && note.equals(expense.note)
+                && photoUri.equals(expense.photoUri);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, category, amountPaise, date, note);
+        return Objects.hash(id, title, category, amountPaise, date, note, photoUri);
     }
 
     @Override

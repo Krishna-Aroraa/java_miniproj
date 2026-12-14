@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Steam -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,13 C16.8,11 19.2,9.5 18,7.5 M24,12 C22.8,10 25.2,8.5 24,6.5 M30,13 C28.8,11 31.2,9.5 30,7.5"
+        android:strokeColor="#F59E0B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <!-- Cloche handle -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M24,15m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+    <!-- Cloche dome -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M10,31 C10,22.5 16.3,17 24,17 C31.7,17 38,22.5 38,31 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M14,27 C15.5,23 18.5,20.5 22,19.8 L22,22 C19.5,22.8 17.5,24.5 16.3,27.5 Z" />
+    <!-- Serving tray -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M6,32 L42,32 C42.8,32 43.5,32.7 43.5,33.5 C43.5,35.2 41.5,36.5 39,36.5 L9,36.5 C6.5,36.5 4.5,35.2 4.5,33.5 C4.5,32.7 5.2,32 6,32 Z" />
+</vector>

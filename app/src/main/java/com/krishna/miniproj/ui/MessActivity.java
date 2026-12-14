@@ -37,6 +37,9 @@ public class MessActivity extends AppCompatActivity {
     private MaterialCheckBox breakfast;
     private MaterialCheckBox lunch;
     private MaterialCheckBox dinner;
+    private View breakfastCard;
+    private View lunchCard;
+    private View dinnerCard;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,10 +63,16 @@ public class MessActivity extends AppCompatActivity {
         breakfast = findViewById(R.id.mealBreakfast);
         lunch = findViewById(R.id.mealLunch);
         dinner = findViewById(R.id.mealDinner);
+        breakfastCard = findViewById(R.id.breakfastCard);
+        lunchCard = findViewById(R.id.lunchCard);
+        dinnerCard = findViewById(R.id.dinnerCard);
 
         breakfast.setOnCheckedChangeListener((button, checked) -> toggle(MealType.BREAKFAST, checked));
         lunch.setOnCheckedChangeListener((button, checked) -> toggle(MealType.LUNCH, checked));
         dinner.setOnCheckedChangeListener((button, checked) -> toggle(MealType.DINNER, checked));
+        breakfastCard.setOnClickListener(view -> breakfast.toggle());
+        lunchCard.setOnClickListener(view -> lunch.toggle());
+        dinnerCard.setOnClickListener(view -> dinner.toggle());
 
         findViewById(R.id.addExtra).setOnClickListener(view ->
                 UiUtils.promptAmount(this, getString(R.string.extra_charge_title), 0, paise -> {
@@ -117,9 +126,15 @@ public class MessActivity extends AppCompatActivity {
 
         binding = true;
         LocalDate today = LocalDate.now();
-        breakfast.setChecked(repository.hasMeal(today, MealType.BREAKFAST));
-        lunch.setChecked(repository.hasMeal(today, MealType.LUNCH));
-        dinner.setChecked(repository.hasMeal(today, MealType.DINNER));
+        boolean hasBreakfast = repository.hasMeal(today, MealType.BREAKFAST);
+        boolean hasLunch = repository.hasMeal(today, MealType.LUNCH);
+        boolean hasDinner = repository.hasMeal(today, MealType.DINNER);
+        breakfast.setChecked(hasBreakfast);
+        lunch.setChecked(hasLunch);
+        dinner.setChecked(hasDinner);
+        breakfastCard.setBackgroundResource(hasBreakfast ? R.drawable.bg_meal_card_selected : R.drawable.bg_meal_card);
+        lunchCard.setBackgroundResource(hasLunch ? R.drawable.bg_meal_card_selected : R.drawable.bg_meal_card);
+        dinnerCard.setBackgroundResource(hasDinner ? R.drawable.bg_meal_card_selected : R.drawable.bg_meal_card);
         binding = false;
 
         Map<MealType, Integer> counts = MessCalculator.mealsByType(repository.mealsFor(month), month);

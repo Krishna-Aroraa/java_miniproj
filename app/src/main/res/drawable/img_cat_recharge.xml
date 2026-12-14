@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Phone body -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M15,7 C15,5.3 16.3,4 18,4 L30,4 C31.7,4 33,5.3 33,7 L33,41 C33,42.7 31.7,44 30,44 L18,44 C16.3,44 15,42.7 15,41 Z" />
+    <!-- Screen -->
+    <path
+        android:fillColor="#ECFDF5"
+        android:pathData="M17,9 L31,9 L31,37 L17,37 Z" />
+    <!-- Lightning bolt -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M25.5,14 L19.5,24 L23.5,24 L22,32 L28.5,21.5 L24.5,21.5 Z" />
+    <!-- Signal waves -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M36,16 C38,18 39,20.8 39,24 C39,27.2 38,30 36,32 L34.5,30.5 C36,28.8 36.8,26.5 36.8,24 C36.8,21.5 36,19.2 34.5,17.5 Z" />
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M12,16 L13.5,17.5 C12,19.2 11.2,21.5 11.2,24 C11.2,26.5 12,28.8 13.5,30.5 L12,32 C10,30 9,27.2 9,24 C9,20.8 10,18 12,16 Z" />
+    <!-- Home indicator -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M21,40 L27,40 L27,41.5 L21,41.5 Z" />
+</vector>

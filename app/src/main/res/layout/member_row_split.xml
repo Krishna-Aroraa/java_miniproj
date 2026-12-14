@@ -7,6 +7,16 @@
     android:paddingTop="2dp"
     android:paddingBottom="2dp">
 
+    <ImageView
+        android:id="@+id/memberAvatar"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_badge_circle"
+        android:contentDescription="@null"
+        android:padding="4dp"
+        android:src="@drawable/img_avatar_person" />
+
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/memberCheckbox"
         android:layout_width="0dp"

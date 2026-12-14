@@ -3,6 +3,7 @@ package com.krishna.miniproj.ui;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -46,6 +47,7 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupAdapter.GroupHolder>
     @Override
     public void onBindViewHolder(@NonNull GroupHolder holder, int position) {
         GroupRow group = items.get(position);
+        holder.icon.setImageResource(UiUtils.groupImage(group.name()));
         holder.name.setText(group.name());
         holder.subtitle.setText(holder.itemView.getContext().getString(
                 R.string.members_count, group.memberCount(), Money.format(group.totalPaise())));
@@ -58,11 +60,13 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupAdapter.GroupHolder>
     }
 
     static class GroupHolder extends RecyclerView.ViewHolder {
+        final ImageView icon;
         final TextView name;
         final TextView subtitle;
 
         GroupHolder(@NonNull View itemView) {
             super(itemView);
+            icon = itemView.findViewById(R.id.groupIcon);
             name = itemView.findViewById(R.id.groupName);
             subtitle = itemView.findViewById(R.id.groupSubtitle);
         }

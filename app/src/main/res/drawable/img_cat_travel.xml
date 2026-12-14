@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Bus / campus shuttle body -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M11,13 C11,10.2 13.2,8 16,8 L32,8 C34.8,8 37,10.2 37,13 L37,33 C37,34.7 35.7,36 34,36 L14,36 C12.3,36 11,34.7 11,33 Z" />
+    <!-- Roof stripe -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M15,10 L33,10 C34.1,10 35,10.9 35,12 L13,12 C13,10.9 13.9,10 15,10 Z" />
+    <!-- Windshield -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M14,14 L34,14 L34,24 L14,24 Z" />
+    <!-- Yellow bumper / stripe -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M11,26 L37,26 L37,29 L11,29 Z" />
+    <!-- Headlights -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M15.5,32.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M32.5,32.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <!-- Wheels -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M13,36 L18,36 L18,39.5 C18,40.3 17.3,41 16.5,41 L14.5,41 C13.7,41 13,40.3 13,39.5 Z" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M30,36 L35,36 L35,39.5 C35,40.3 34.3,41 33.5,41 L31.5,41 C30.7,41 30,40.3 30,39.5 Z" />
+</vector>

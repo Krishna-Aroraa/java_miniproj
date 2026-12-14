@@ -1,7 +1,9 @@
 package com.krishna.miniproj.ui;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -84,6 +86,7 @@ public class GroupDetailActivity extends AppCompatActivity {
             return;
         }
         ((MaterialToolbar) findViewById(R.id.toolbar)).setTitle(group.name());
+        ((ImageView) findViewById(R.id.groupHeroIcon)).setImageResource(UiUtils.groupImage(group.name()));
         ((TextView) findViewById(R.id.groupSubtitle)).setText(getString(
                 R.string.members_count, group.memberCount(), Money.format(group.totalPaise())));
 
@@ -105,6 +108,8 @@ public class GroupDetailActivity extends AppCompatActivity {
             long share = com.krishna.miniproj.core.split.SplitEngine.totalShareOf(bills, member.id());
 
             View row = getLayoutInflater().inflate(R.layout.item_member, container, false);
+            ImageView avatar = row.findViewById(R.id.memberAvatar);
+            avatar.setBackgroundTintList(ColorStateList.valueOf(UiUtils.avatarColor(member.name())));
             ((TextView) row.findViewById(R.id.memberName)).setText(member.name());
 
             TextView netView = row.findViewById(R.id.netAmount);
@@ -127,7 +132,7 @@ public class GroupDetailActivity extends AppCompatActivity {
 
     private void bindBills() {
         LinearLayout container = findViewById(R.id.billContainer);
-        TextView empty = findViewById(R.id.billEmpty);
+        View empty = findViewById(R.id.billEmpty);
         container.removeAllViews();
 
         List<SharedExpense> bills = repository.expenses(groupId);
@@ -136,6 +141,7 @@ public class GroupDetailActivity extends AppCompatActivity {
 
         for (SharedExpense bill : bills) {
             View row = getLayoutInflater().inflate(R.layout.item_bill, container, false);
+            ((ImageView) row.findViewById(R.id.billIcon)).setImageResource(UiUtils.billImage(bill.description()));
             ((TextView) row.findViewById(R.id.description)).setText(bill.description());
             String payer = names.getOrDefault(bill.paidByMemberId(), "?");
             ((TextView) row.findViewById(R.id.subtitle)).setText(
@@ -212,19 +218,25 @@ public class GroupDetailActivity extends AppCompatActivity {
         }
 
         Map<Long, String> names = repository.memberNames(groupId);
-        StringBuilder message = new StringBuilder();
+        View settleView = getLayoutInflater().inflate(R.layout.dialog_settle_up, null);
+        LinearLayout transferContainer = settleView.findViewById(R.id.transferContainer);
         for (Transfer transfer : transfers) {
-            message.append(names.getOrDefault(transfer.fromMemberId(), "?"))
-                    .append("  →  ")
-                    .append(names.getOrDefault(transfer.toMemberId(), "?"))
-                    .append("    ")
-                    .append(Money.format(transfer.amountPaise()))
-                    .append('\n');
+            View row = getLayoutInflater().inflate(R.layout.item_transfer, transferContainer, false);
+            String from = names.getOrDefault(transfer.fromMemberId(), "?");
+            String to = names.getOrDefault(transfer.toMemberId(), "?");
+            row.findViewById(R.id.fromAvatar).setBackgroundTintList(
+                    ColorStateList.valueOf(UiUtils.avatarColor(from)));
+            row.findViewById(R.id.toAvatar).setBackgroundTintList(
+                    ColorStateList.valueOf(UiUtils.avatarColor(to)));
+            ((TextView) row.findViewById(R.id.fromName)).setText(from);
+            ((TextView) row.findViewById(R.id.toName)).setText(to);
+            ((TextView) row.findViewById(R.id.transferAmount)).setText(Money.format(transfer.amountPaise()));
+            transferContainer.addView(row);
         }
 
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settle_up)
-                .setMessage(message.toString().trim())
+                .setView(settleView)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.record_settlement, (dialog, which) -> {
                     for (Transfer transfer : transfers) {

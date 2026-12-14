@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <!-- Crescent moon & stars -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M44,8 C40,8.5 37.5,12 38,16 C38.5,20 42,22.5 46,22 C43,24 38.5,23.5 36,20.5 C33.5,17.5 34,13 37,10.5 C39,8.8 41.5,8 44,8 Z" />
+    <path
+        android:fillColor="#A5B4FC"
+        android:pathData="M14,11a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0zM24,8a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0z" />
+    <!-- Steam -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M22,22 C20.5,19.5 23.5,17.5 22,15 M29,21 C27.5,18.5 30.5,16.5 29,14"
+        android:strokeColor="#CBD5E1"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <!-- Hot soup/curry bowl -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M11,26 L43,26 C43,36 37,43 27,43 C17,43 11,36 11,26 Z" />
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M13,26 L41,26 L41,29 L13,29 Z" />
+    <!-- Bowl base -->
+    <path
+        android:fillColor="#C2410C"
+        android:pathData="M20,42 L34,42 L35,45 L19,45 Z" />
+    <!-- Spoon -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M37,18 L41,15 L43,17 L36,26 L33,26 Z" />
+</vector>

@@ -11,7 +11,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DbHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "campus_wallet.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     private static DbHelper instance;
 
@@ -48,7 +48,8 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "category TEXT NOT NULL,"
                 + "amount_paise INTEGER NOT NULL,"
                 + "expense_date TEXT NOT NULL,"
-                + "note TEXT NOT NULL DEFAULT '')");
+                + "note TEXT NOT NULL DEFAULT '',"
+                + "photo_uri TEXT NOT NULL DEFAULT '')");
 
         db.execSQL("CREATE TABLE meals ("
                 + "_id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -104,7 +105,9 @@ public class DbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Version 1 is the first release, so there is nothing to migrate yet.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE expenses ADD COLUMN photo_uri TEXT NOT NULL DEFAULT ''");
+        }
     }
 
     /** Deletes every row but keeps the schema (used by Settings > Clear all data). */

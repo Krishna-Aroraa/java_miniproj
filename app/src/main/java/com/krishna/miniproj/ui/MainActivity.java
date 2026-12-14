@@ -3,6 +3,7 @@ package com.krishna.miniproj.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.krishna.miniproj.R;
 import com.krishna.miniproj.core.Budget;
@@ -29,9 +31,10 @@ import com.krishna.miniproj.data.SplitRepository;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /** Dashboard: this month's spending, budget, mess due and pending group dues. */
-public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Listener {
+public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Listener, PhotoPicker.Host {
 
     private final YearMonth month = YearMonth.now();
 
@@ -40,11 +43,13 @@ public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Li
     private SplitRepository splitRepository;
     private AppPrefs prefs;
     private ExpenseAdapter recentAdapter;
+    private PhotoPicker photoPicker;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        photoPicker = new PhotoPicker(this);
 
         DbHelper helper = DbHelper.instance(this);
         expenseRepository = new ExpenseRepository(helper);
@@ -107,7 +112,7 @@ public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Li
         long limit = prefs.budgetPaise();
         if (limit <= 0) {
             caption.setText(R.string.no_budget_set);
-            caption.setTextColor(getColor(R.color.text_secondary));
+            caption.setTextColor(0xFFE7E3FF);
             progress.setVisibility(View.GONE);
             return;
         }
@@ -115,11 +120,12 @@ public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Li
         progress.setVisibility(View.VISIBLE);
         progress.setProgressCompat(budget.usedPercent(spent), true);
         if (budget.isWithinLimit(spent)) {
-            caption.setTextColor(getColor(R.color.text_secondary));
+            caption.setTextColor(0xFFE7E3FF);
             caption.setText(getString(R.string.budget_progress,
                     Money.format(spent), Money.format(limit)));
+            progress.setIndicatorColor(getColor(R.color.white));
         } else {
-            caption.setTextColor(getColor(R.color.negative));
+            caption.setTextColor(0xFFFECACA);
             caption.setText(getString(R.string.over_budget, Money.format(budget.overspentPaise(spent))));
             progress.setIndicatorColor(getColor(R.color.negative));
         }
@@ -175,11 +181,16 @@ public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Li
         }
         for (Map.Entry<Category, Long> entry : totals.entrySet()) {
             View row = getLayoutInflater().inflate(R.layout.item_category, container, false);
-            ((TextView) row.findViewById(R.id.categoryName)).setText(entry.getKey().label());
+            Category category = entry.getKey();
+            ((MaterialCardView) row.findViewById(R.id.categoryIconBg))
+                    .setCardBackgroundColor(UiUtils.categoryTintBg(category));
+            ((ImageView) row.findViewById(R.id.categoryIcon))
+                    .setImageResource(UiUtils.categoryImage(category));
+            ((TextView) row.findViewById(R.id.categoryName)).setText(category.label());
             ((TextView) row.findViewById(R.id.categoryAmount)).setText(Money.format(entry.getValue()));
             android.widget.ProgressBar bar = row.findViewById(R.id.categoryBar);
             bar.setProgressTintList(android.content.res.ColorStateList.valueOf(
-                    UiUtils.categoryColor(entry.getKey())));
+                    UiUtils.categoryColor(category)));
             bar.setProgress(biggest == 0 ? 0 : (int) (entry.getValue() * 100 / biggest));
             container.addView(row);
         }
@@ -189,6 +200,11 @@ public class MainActivity extends AppCompatActivity implements ExpenseAdapter.Li
         List<Expense> recent = expenseRepository.recent(4);
         recentAdapter.submit(recent);
         findViewById(R.id.recentEmpty).setVisibility(recent.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void pickPhoto(Consumer<String> onPicked) {
+        photoPicker.launch(onPicked);
     }
 
     @Override

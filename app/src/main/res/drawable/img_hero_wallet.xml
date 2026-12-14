@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Soft glow circle -->
+    <path
+        android:fillColor="#28FFFFFF"
+        android:pathData="M48,48m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+    <!-- Green currency note peeking out -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M26,24 L64,14 C66.2,13.4 68.5,14.8 69.1,17 L73,32 L28,44 L24,28 C23.4,25.8 24.4,24.4 26,24 Z" />
+    <path
+        android:fillColor="#A7F3D0"
+        android:pathData="M48,26m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <!-- Student ID / card peeking out -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M22,29 L56,29 C58.2,29 60,30.8 60,33 L60,46 L18,46 L18,33 C18,30.8 19.8,29 22,29 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M24,34 L34,34 L34,39 L24,39 Z" />
+    <!-- Wallet body -->
+    <path
+        android:fillColor="#312E81"
+        android:pathData="M16,38 C16,34.7 18.7,32 22,32 L72,32 C75.3,32 78,34.7 78,38 L78,70 C78,73.3 75.3,76 72,76 L22,76 C18.7,76 16,73.3 16,70 Z" />
+    <!-- Wallet stitched inner face -->
+    <path
+        android:fillColor="#4338CA"
+        android:pathData="M20,38 C20,36.9 20.9,36 22,36 L72,36 C73.1,36 74,36.9 74,38 L74,70 C74,71.1 73.1,72 72,72 L22,72 C20.9,72 20,71.1 20,70 Z" />
+    <!-- Wallet clasp -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M56,48 L79,48 C80.7,48 82,49.3 82,51 L82,61 C82,62.7 80.7,64 79,64 L56,64 C52.7,64 50,61.3 50,58 L50,54 C50,50.7 52.7,48 56,48 Z" />
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M58,56m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <!-- Floating gold rupee coin -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M72,26m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M72,26m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0" />
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M68.5,22 L75.5,22 L75.5,23.5 L72.8,23.5 C73.4,24 73.8,24.7 73.8,25.5 L75.5,25.5 L75.5,26.9 L73.6,26.9 C73.1,28 72.1,28.7 70.8,28.8 L74.2,32 L72.1,32 L68.8,28.8 L68.8,27.5 L70.4,27.5 C71.4,27.5 72.1,27.1 72.2,26.6 L68.5,26.6 L68.5,25.2 L72.2,25.2 C72,24.4 71.3,23.8 70.3,23.8 L68.5,23.8 Z" />
+</vector>

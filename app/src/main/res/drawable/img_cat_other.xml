@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Shopping bag handle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,16 C18,11.5 20.5,9 24,9 C27.5,9 30,11.5 30,16"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <!-- Bag body -->
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M11,16 L37,16 L39,39 C39,40.7 37.7,42 36,42 L12,42 C10.3,42 9,40.7 9,39 Z" />
+    <!-- Bag highlight fold -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M11,16 L37,16 L37.5,21 L10.5,21 Z" />
+    <!-- Rupee / tag badge -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M24,31m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M21,28 L27,28 L27,29.3 L24.6,29.3 C25.2,29.7 25.5,30.3 25.5,31 L27,31 L27,32.2 L25.3,32.2 C24.9,33.1 24.1,33.6 23,33.7 L25.8,36.2 L24.1,36.2 L21.4,33.7 L21.4,32.6 L22.7,32.6 C23.5,32.6 24.1,32.3 24.2,31.9 L21,31.9 L21,30.7 L24.2,30.7 C24,30 23.4,29.5 22.6,29.5 L21,29.5 Z" />
+</vector>

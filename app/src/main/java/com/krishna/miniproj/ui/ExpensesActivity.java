@@ -18,18 +18,21 @@ import com.krishna.miniproj.data.ExpenseRepository;
 
 import java.time.YearMonth;
 import java.util.List;
+import java.util.function.Consumer;
 
 /** Month-by-month list of personal expenses with add/edit/delete. */
-public class ExpensesActivity extends AppCompatActivity implements ExpenseAdapter.Listener {
+public class ExpensesActivity extends AppCompatActivity implements ExpenseAdapter.Listener, PhotoPicker.Host {
 
     private YearMonth month = YearMonth.now();
     private ExpenseRepository repository;
     private ExpenseAdapter adapter;
+    private PhotoPicker photoPicker;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_expenses);
+        photoPicker = new PhotoPicker(this);
 
         repository = new ExpenseRepository(DbHelper.instance(this));
 
@@ -66,6 +69,11 @@ public class ExpensesActivity extends AppCompatActivity implements ExpenseAdapte
         ((TextView) findViewById(R.id.totalLabel)).setText(
                 getString(R.string.month_total, Money.format(ExpenseSummary.total(expenses))));
         findViewById(R.id.emptyView).setVisibility(expenses.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void pickPhoto(Consumer<String> onPicked) {
+        photoPicker.launch(onPicked);
     }
 
     @Override

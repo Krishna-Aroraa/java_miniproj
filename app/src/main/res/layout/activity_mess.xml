@@ -16,7 +16,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/brand"
+            android:theme="@style/ThemeOverlay.StudentWallet.Toolbar"
             app:navigationIcon="?attr/homeAsUpIndicator"
+            app:navigationIconTint="@android:color/white"
             app:title="@string/mess"
             app:titleTextColor="@android:color/white" />
 
@@ -48,11 +50,32 @@
                         android:orientation="vertical"
                         android:padding="18dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/mess_bill_this_month"
-                            android:textAppearance="@style/Widget.StudentWallet.SectionTitle" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:background="@drawable/bg_icon_amber">
+
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/img_mess_banner" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="@string/mess_bill_this_month"
+                                android:textAppearance="@style/Widget.StudentWallet.SectionTitle" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -233,29 +256,126 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="12dp"
                             android:orientation="horizontal">
 
-                            <com.google.android.material.checkbox.MaterialCheckBox
-                                android:id="@+id/mealBreakfast"
+                            <LinearLayout
+                                android:id="@+id/breakfastCard"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
-                                android:text="@string/breakfast" />
+                                android:background="@drawable/bg_meal_card"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:paddingStart="6dp"
+                                android:paddingTop="10dp"
+                                android:paddingEnd="6dp"
+                                android:paddingBottom="4dp">
 
-                            <com.google.android.material.checkbox.MaterialCheckBox
-                                android:id="@+id/mealLunch"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/lunch" />
+                                <ImageView
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:contentDescription="@string/breakfast"
+                                    android:src="@drawable/img_meal_breakfast" />
 
-                            <com.google.android.material.checkbox.MaterialCheckBox
-                                android:id="@+id/mealDinner"
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="@string/breakfast"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                                    android:textColor="@color/text_primary" />
+
+                                <com.google.android.material.checkbox.MaterialCheckBox
+                                    android:id="@+id/mealBreakfast"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:contentDescription="@string/breakfast"
+                                    android:minWidth="0dp"
+                                    android:minHeight="0dp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lunchCard"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
                                 android:layout_weight="1"
-                                android:text="@string/dinner" />
+                                android:background="@drawable/bg_meal_card"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:paddingStart="6dp"
+                                android:paddingTop="10dp"
+                                android:paddingEnd="6dp"
+                                android:paddingBottom="4dp">
+
+                                <ImageView
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:contentDescription="@string/lunch"
+                                    android:src="@drawable/img_meal_lunch" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="@string/lunch"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                                    android:textColor="@color/text_primary" />
+
+                                <com.google.android.material.checkbox.MaterialCheckBox
+                                    android:id="@+id/mealLunch"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:contentDescription="@string/lunch"
+                                    android:minWidth="0dp"
+                                    android:minHeight="0dp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/dinnerCard"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_meal_card"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:paddingStart="6dp"
+                                android:paddingTop="10dp"
+                                android:paddingEnd="6dp"
+                                android:paddingBottom="4dp">
+
+                                <ImageView
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:contentDescription="@string/dinner"
+                                    android:src="@drawable/img_meal_dinner" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="@string/dinner"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                                    android:textColor="@color/text_primary" />
+
+                                <com.google.android.material.checkbox.MaterialCheckBox
+                                    android:id="@+id/mealDinner"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:contentDescription="@string/dinner"
+                                    android:minWidth="0dp"
+                                    android:minHeight="0dp" />
+                            </LinearLayout>
                         </LinearLayout>
 
                         <TextView
@@ -274,7 +394,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/add_extra_charge" />
+                    android:text="@string/add_extra_charge"
+                    app:icon="@drawable/ic_extra_charge" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/addPayment"
@@ -282,7 +403,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="@string/record_payment" />
+                    android:text="@string/record_payment"
+                    app:icon="@drawable/ic_payment" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/messSettings"
@@ -290,7 +412,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="@string/mess_settings" />
+                    android:text="@string/mess_settings"
+                    app:icon="@drawable/ic_settings" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

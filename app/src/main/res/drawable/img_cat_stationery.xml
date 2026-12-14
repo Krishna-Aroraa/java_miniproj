@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Notebook cover -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M11,9 C11,7.3 12.3,6 14,6 L31,6 C32.7,6 34,7.3 34,9 L34,39 C34,40.7 32.7,42 31,42 L14,42 C12.3,42 11,40.7 11,39 Z" />
+    <!-- Pages / label -->
+    <path
+        android:fillColor="#F5F3FF"
+        android:pathData="M16,12 L30,12 L30,22 L16,22 Z" />
+    <path
+        android:fillColor="#DDD6FE"
+        android:pathData="M18,15 L28,15 L28,17 L18,17 ZM18,18.5 L25,18.5 L25,20 L18,20 Z" />
+    <!-- Spine rings -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M9,12 L13,12 L13,14 L9,14 ZM9,19 L13,19 L13,21 L9,21 ZM9,26 L13,26 L13,28 L9,28 ZM9,33 L13,33 L13,35 L9,35 Z" />
+    <!-- Pencil -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M36,12 L40,12 L40,34 L36,34 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M36,34 L40,34 L38,40 Z" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M37.2,37.6 L38.8,37.6 L38,40 Z" />
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M36,9 C36,8.2 36.7,7.5 37.5,7.5 L38.5,7.5 C39.3,7.5 40,8.2 40,9 L40,12 L36,12 Z" />
+</vector>

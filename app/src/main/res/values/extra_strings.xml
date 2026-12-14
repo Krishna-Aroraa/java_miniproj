@@ -27,4 +27,9 @@
     <string name="greeting">Hi %1$s</string>
     <string name="greeting_anonymous">Hi there</string>
     <string name="greeting_sub">Here is your money for the month</string>
+    <string name="attach_photo">Attach photo</string>
+    <string name="change_photo">Change photo</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="photo_attached">Photo attached</string>
+    <string name="photo_preview_desc">Attached expense photo</string>
 </resources>

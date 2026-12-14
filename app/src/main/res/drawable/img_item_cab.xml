@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Taxi sign -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M20,10 L28,10 L29,14 L19,14 Z" />
+    <!-- Cabin -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M13,14 C13.5,12.5 15,12 17,12 L31,12 C33,12 34.5,12.5 35,14 L38,23 L10,23 Z" />
+    <!-- Windshield -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M15,14.5 L33,14.5 L35.2,21 L12.8,21 Z" />
+    <!-- Car body -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M7,23 C7,21.5 8.2,20.5 9.8,20.5 L38.2,20.5 C39.8,20.5 41,21.5 41,23 L41,33 C41,34.1 40.1,35 39,35 L9,35 C7.9,35 7,34.1 7,33 Z" />
+    <!-- Grille & headlights -->
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M11.5,27.5m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M36.5,27.5m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M18,26 L30,26 L30,31 L18,31 Z" />
+    <!-- Wheels -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M10,35 L16,35 L16,39.5 C16,40.3 15.3,41 14.5,41 L11.5,41 C10.7,41 10,40.3 10,39.5 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M32,35 L38,35 L38,39.5 C38,40.3 37.3,41 36.5,41 L33.5,41 C32.7,41 32,40.3 32,39.5 Z" />
+</vector>

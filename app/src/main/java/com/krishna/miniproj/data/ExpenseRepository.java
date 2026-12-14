@@ -95,16 +95,20 @@ public class ExpenseRepository {
         values.put("amount_paise", expense.amountPaise());
         values.put("expense_date", expense.date().toString());
         values.put("note", expense.note());
+        values.put("photo_uri", expense.photoUri());
         return values;
     }
 
     private static Expense map(Cursor cursor) {
+        int photoIndex = cursor.getColumnIndex("photo_uri");
+        String photoUri = photoIndex >= 0 ? cursor.getString(photoIndex) : "";
         return new Expense(
                 cursor.getLong(cursor.getColumnIndexOrThrow("_id")),
                 cursor.getString(cursor.getColumnIndexOrThrow("title")),
                 Category.fromName(cursor.getString(cursor.getColumnIndexOrThrow("category"))),
                 cursor.getLong(cursor.getColumnIndexOrThrow("amount_paise")),
                 LocalDate.parse(cursor.getString(cursor.getColumnIndexOrThrow("expense_date"))),
-                cursor.getString(cursor.getColumnIndexOrThrow("note")));
+                cursor.getString(cursor.getColumnIndexOrThrow("note")),
+                photoUri);
     }
 }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Steam wisps -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,14 C16.5,12 19.5,10 18,8 M24,13 C22.5,11 25.5,9 24,7 M30,14 C28.5,12 31.5,10 30,8"
+        android:strokeColor="#FDBA74"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <!-- Cup handle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,21 C38,21 40,23.5 40,26.5 C40,29.5 38,32 34,32"
+        android:strokeColor="#B45309"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <!-- Cup body -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M11,18 L35,18 L33.5,33 C33,36.5 30,38 23,38 C16,38 13,36.5 12.5,33 Z" />
+    <!-- Chai/Coffee foam top -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M13,18 L33,18 L33,21 L13,21 Z" />
+    <!-- Saucer -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M8,38.5 C8,37.7 8.7,37 9.5,37 L36.5,37 C37.3,37 38,37.7 38,38.5 C38,39.8 34,41 23,41 C12,41 8,39.8 8,38.5 Z" />
+</vector>

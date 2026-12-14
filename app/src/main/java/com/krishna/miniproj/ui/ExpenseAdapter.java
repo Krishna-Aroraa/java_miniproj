@@ -1,15 +1,16 @@
 package com.krishna.miniproj.ui;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.krishna.miniproj.R;
 import com.krishna.miniproj.core.Expense;
 import com.krishna.miniproj.core.Money;
@@ -55,9 +56,25 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseH
     @Override
     public void onBindViewHolder(@NonNull ExpenseHolder holder, int position) {
         Expense expense = items.get(position);
-        holder.badge.setText(expense.category().label().substring(0, 1));
-        holder.badge.setBackgroundTintList(
-                ColorStateList.valueOf(UiUtils.categoryColor(expense.category())));
+        holder.badgeCard.setCardBackgroundColor(UiUtils.categoryTintBg(expense.category()));
+        int fallback = UiUtils.expenseImage(expense.title(), expense.category());
+        boolean hasPhoto = UiUtils.loadPhoto(holder.badgeImage, expense.photoUri(), fallback);
+        if (hasPhoto) {
+            holder.badgeImage.setPadding(0, 0, 0, 0);
+            holder.badgeImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            holder.badgeCard.setOnClickListener(view ->
+                    UiUtils.showPhotoPreview(view.getContext(), expense.title(), expense.photoUri()));
+        } else {
+            int pad = (int) (6 * holder.itemView.getResources().getDisplayMetrics().density);
+            holder.badgeImage.setPadding(pad, pad, pad, pad);
+            holder.badgeImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            holder.badgeCard.setOnClickListener(view -> {
+                if (listener != null) {
+                    listener.onExpenseClick(expense);
+                }
+            });
+        }
+
         holder.title.setText(expense.title());
         String subtitle = expense.category().label() + " · " + UiUtils.shortDate(expense.date());
         if (!expense.note().isEmpty()) {
@@ -85,7 +102,8 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseH
     }
 
     static class ExpenseHolder extends RecyclerView.ViewHolder {
-        final TextView badge;
+        final MaterialCardView badgeCard;
+        final ImageView badgeImage;
         final TextView title;
         final TextView subtitle;
         final TextView amount;
@@ -93,7 +111,8 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseH
 
         ExpenseHolder(@NonNull View itemView) {
             super(itemView);
-            badge = itemView.findViewById(R.id.badge);
+            badgeCard = itemView.findViewById(R.id.badgeCard);
+            badgeImage = itemView.findViewById(R.id.badgeImage);
             title = itemView.findViewById(R.id.title);
             subtitle = itemView.findViewById(R.id.subtitle);
             amount = itemView.findViewById(R.id.amount);

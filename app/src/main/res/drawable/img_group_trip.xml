@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Sky circle -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M24,24m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- Sun -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M33,15m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- Back mountain -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M7,34 L19,17 L30,34 Z" />
+    <!-- Front mountain -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M18,35 L29,20 L41,35 Z" />
+    <!-- Snow cap -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19,17 L15.5,22 L19,21 L22.5,22 Z" />
+</vector>

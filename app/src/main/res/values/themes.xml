@@ -17,6 +17,11 @@
         <item name="colorPrimary">@color/brand</item>
     </style>
 
+    <style name="ThemeOverlay.StudentWallet.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="android:textColorPrimary">@android:color/white</item>
+    </style>
+
     <style name="Widget.StudentWallet.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>

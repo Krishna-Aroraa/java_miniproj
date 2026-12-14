@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Cinema ticket -->
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M8,16 C8,14.3 9.3,13 11,13 L37,13 C38.7,13 40,14.3 40,16 L40,20 C38.3,20 37,21.8 37,24 C37,26.2 38.3,28 40,28 L40,32 C40,33.7 38.7,35 37,35 L11,35 C9.3,35 8,33.7 8,32 L8,28 C9.7,28 11,26.2 11,24 C11,21.8 9.7,20 8,20 Z" />
+    <!-- Inner ticket highlight -->
+    <path
+        android:fillColor="#FBCFE8"
+        android:pathData="M14,17 L28,17 L28,31 L14,31 Z" />
+    <!-- Star inside ticket -->
+    <path
+        android:fillColor="#DB2777"
+        android:pathData="M21,19.5 L22.5,22.8 L26,23.2 L23.4,25.6 L24.1,29 L21,27.3 L17.9,29 L18.6,25.6 L16,23.2 L19.5,22.8 Z" />
+    <!-- Perforation dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31.5,18.5a1,1 0 1,0 2,0a1,1 0 1,0 -2,0zM31.5,24a1,1 0 1,0 2,0a1,1 0 1,0 -2,0zM31.5,29.5a1,1 0 1,0 2,0a1,1 0 1,0 -2,0z" />
+</vector>

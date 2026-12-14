@@ -16,7 +16,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/brand"
+            android:theme="@style/ThemeOverlay.StudentWallet.Toolbar"
             app:navigationIcon="?attr/homeAsUpIndicator"
+            app:navigationIconTint="@android:color/white"
             app:title="@string/split_pending"
             app:titleTextColor="@android:color/white" />
 
@@ -33,19 +35,30 @@
                 android:padding="16dp"
                 tools:listitem="@layout/item_group" />
 
-            <TextView
+            <LinearLayout
                 android:id="@+id/emptyView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:drawableTop="@drawable/ic_people"
-                android:drawablePadding="12dp"
-                android:drawableTint="@color/text_secondary"
                 android:gravity="center"
+                android:orientation="vertical"
                 android:padding="32dp"
-                android:text="@string/no_groups"
-                android:textAppearance="@style/TextAppearance.StudentWallet.Label"
-                android:visibility="gone" />
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="108dp"
+                    android:layout_height="108dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/img_empty_groups" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/no_groups"
+                    android:textAppearance="@style/TextAppearance.StudentWallet.Label" />
+            </LinearLayout>
         </FrameLayout>
     </LinearLayout>
 

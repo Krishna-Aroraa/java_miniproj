@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Left friend -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M16,17m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#14B8A6"
+        android:pathData="M7,36 C7,29.5 11,26 16,26 C21,26 25,29.5 25,36 Z" />
+    <!-- Right friend -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M32,17m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M23,36 C23,29.5 27,26 32,26 C37,26 41,29.5 41,36 Z" />
+    <!-- Shared coin badge in center -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M24,32m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#92400E"
+        android:pathData="M21.5,28.5 L26.5,28.5 L26.5,29.7 L24.5,29.7 C25,30 25.3,30.5 25.3,31.1 L26.5,31.1 L26.5,32.1 L25.2,32.1 C24.8,32.9 24.1,33.4 23.2,33.5 L25.6,35.7 L24.1,35.7 L21.8,33.5 L21.8,32.5 L22.9,32.5 C23.6,32.5 24.1,32.2 24.2,31.8 L21.5,31.8 L21.5,30.8 L24.2,30.8 C24.1,30.2 23.6,29.8 22.8,29.8 L21.5,29.8 Z" />
+</vector>

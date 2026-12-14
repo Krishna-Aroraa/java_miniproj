@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Greens & baguette sticking out -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M14,22 C11,15 15,10 19,14 C21,10 25,12 24,22 Z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M29,18m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M21,11 C23,8.5 27,9 28,13 L26,22 L19,22 Z" />
+    <!-- Basket rim -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M7,21 L41,21 C41.8,21 42.5,21.7 42.5,22.5 L42.5,24.5 C42.5,25.3 41.8,26 41,26 L7,26 C6.2,26 5.5,25.3 5.5,24.5 L5.5,22.5 C5.5,21.7 6.2,21 7,21 Z" />
+    <!-- Basket body -->
+    <path
+        android:fillColor="#14B8A6"
+        android:pathData="M9,26 L39,26 L36,39 C35.6,40.7 34.2,42 32.5,42 L15.5,42 C13.8,42 12.4,40.7 12,39 Z" />
+    <!-- Basket slats -->
+    <path
+        android:fillColor="#CCFBF1"
+        android:pathData="M16,29 L18,29 L18.8,39 L16.8,39 ZM23,29 L25,29 L25,39 L23,39 ZM30,29 L32,29 L31.2,39 L29.2,39 Z" />
+</vector>

@@ -1,5 +1,6 @@
 package com.krishna.miniproj.ui;
 
+import android.content.res.ColorStateList;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -73,6 +74,8 @@ public final class BillDialog {
         LayoutInflater inflater = LayoutInflater.from(activity);
         for (Member member : members) {
             View rowView = inflater.inflate(R.layout.member_row_split, participantContainer, false);
+            rowView.findViewById(R.id.memberAvatar).setBackgroundTintList(
+                    ColorStateList.valueOf(UiUtils.avatarColor(member.name())));
             Row row = new Row();
             row.member = member;
             row.check = rowView.findViewById(R.id.memberCheckbox);
