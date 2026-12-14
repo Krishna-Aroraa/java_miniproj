@@ -139,7 +139,7 @@ gradlew.bat :core:test :app:testDebugUnitTest
 | Module | Tests | Coverage |
 | --- | --- | --- |
 | `core` | 40 | Money parsing/formatting, budget maths, expense summaries, equal/custom splits, balance maths, settle-up (including a randomised 200-round group test), mess bills, meal counting |
-| `app` | 29 | SQLite repositories (CRUD, cascades, shared bills, settlements, month filters, mess accumulation) and Robolectric smoke tests for every screen |
+| `app` | 33 | SQLite repositories (CRUD, cascades, shared bills, settlements, month filters, mess accumulation), Robolectric smoke tests for every screen and a full tap-through test of the split-manager flow (create group, add members, add bill, settle up) |
 
 **Robolectric on a locked-down network.** Robolectric downloads an `android-all` runtime the first
 time it runs. If that download is blocked, fetch it once and keep it outside the repo:

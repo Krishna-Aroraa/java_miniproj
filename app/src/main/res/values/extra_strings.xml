@@ -17,6 +17,7 @@
     <string name="member_removed">Member removed</string>
     <string name="group_created">Group created</string>
     <string name="set_a_valid_amount">Enter a valid amount</string>
+    <string name="enter_a_name">Enter a name</string>
     <string name="amount_must_add_up">Custom amounts must add up to %1$s</string>
     <string name="settled_label">settled</string>
     <string name="delete_bill_title">Delete bill?</string>

@@ -38,10 +38,17 @@ public class SplitActivity extends AppCompatActivity implements GroupAdapter.Lis
         findViewById(R.id.addGroup).setOnClickListener(view ->
                 UiUtils.promptText(this, getString(R.string.new_group),
                         getString(R.string.group_name_hint), null, name -> {
-                            repository.createGroup(name);
+                            long groupId = repository.createGroup(name);
                             UiUtils.toast(this, R.string.group_created);
                             load();
+                            openGroup(groupId);
                         }));
+    }
+
+    private void openGroup(long groupId) {
+        Intent intent = new Intent(this, GroupDetailActivity.class);
+        intent.putExtra(GroupDetailActivity.EXTRA_GROUP_ID, groupId);
+        startActivity(intent);
     }
 
     @Override

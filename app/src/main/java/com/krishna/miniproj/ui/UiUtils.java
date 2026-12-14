@@ -127,8 +127,10 @@ public final class UiUtils {
                                   String initial, TextListener listener) {
         View view = LayoutInflater.from(activity).inflate(R.layout.dialog_text, null);
         TextInputEditText input = view.findViewById(R.id.textInput);
-        TextInputLayout layout = (TextInputLayout) input.getParent();
-        layout.setHint(hint);
+        TextInputLayout layout = view.findViewById(R.id.textInputLayout);
+        if (hint != null) {
+            layout.setHint(hint);
+        }
         if (initial != null) {
             input.setText(initial);
             input.setSelection(initial.length());
@@ -144,7 +146,8 @@ public final class UiUtils {
                 .setOnClickListener(button -> {
                     String value = textOf(input);
                     if (value.isEmpty()) {
-                        input.setError(activity.getString(R.string.set_a_valid_amount));
+                        input.setError(activity.getString(R.string.enter_a_name));
+                        input.requestFocus();
                         return;
                     }
                     listener.onText(value);
